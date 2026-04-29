@@ -12,7 +12,7 @@ function initCollapsible(toggleId, bodyId) {
 
 function loadBrandSettings() {
   let saved = {};
-  try { saved = JSON.parse(localStorage.getItem('brandSettings')) || {}; } catch {}
+  try { saved = JSON.parse(localStorage.getItem('brandSettings')) || {}; } catch (e) { console.warn('localStorage read error:', e); }
 
   document.getElementById('brandName').value = saved.name || DEFAULT_BRAND.name;
   document.getElementById('brandPositioning').value = saved.positioning || DEFAULT_BRAND.positioning;
@@ -34,12 +34,12 @@ function saveBrandSettings() {
       productLine: document.getElementById('brandProductLine').value,
       market: document.getElementById('brandMarket').value
     }));
-  } catch {}
+  } catch (e) { console.warn('localStorage write error:', e); }
 }
 
 function loadLastForm() {
   let last = {};
-  try { last = JSON.parse(localStorage.getItem('lastForm')) || {}; } catch {}
+  try { last = JSON.parse(localStorage.getItem('lastForm')) || {}; } catch (e) { console.warn('localStorage read error:', e); }
 
   if (last.productType) {
     document.getElementById('productType').value = last.productType;
@@ -79,7 +79,7 @@ function saveLastForm() {
       referenceNames: document.getElementById('referenceNames').value,
       styles
     }));
-  } catch {}
+  } catch (e) { console.warn('localStorage write error:', e); }
 }
 
 function getFormValues() {
@@ -145,10 +145,10 @@ function validate(form) {
 }
 
 async function handleCopy() {
-  const text = document.getElementById('promptOutput').value;
+  const el = document.getElementById('promptOutput');
   const btn = document.getElementById('copyBtn');
   try {
-    await navigator.clipboard.writeText(text);
+    await navigator.clipboard.writeText(el.value);
     btn.textContent = '✓ 已複製';
     btn.classList.add('copied');
     setTimeout(() => {
@@ -156,9 +156,8 @@ async function handleCopy() {
       btn.classList.remove('copied');
     }, 2000);
   } catch {
-    const ta = document.getElementById('promptOutput');
-    ta.select();
-    ta.setSelectionRange(0, 99999);
+    el.select();
+    el.setSelectionRange(0, 99999);
     btn.textContent = '請按 Ctrl+C / ⌘+C 複製';
     setTimeout(() => { btn.textContent = '📋 複製到剪貼簿'; }, 3000);
   }
