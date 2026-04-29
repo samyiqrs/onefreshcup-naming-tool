@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鮮一杯 · 命名提示詞產生器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>鮮一杯 · 命名提示詞產生器</h1>
+    </header>
+
+    <!-- 品牌設定 -->
+    <section class="card" id="brandSection">
+      <button type="button" class="collapsible" id="brandToggle" aria-expanded="false">
+        <span>品牌設定</span>
+        <span class="chevron" aria-hidden="true">▼</span>
+      </button>
+      <div class="collapsible-body" id="brandBody" hidden>
+        <div class="field">
+          <label for="brandName">品牌名稱</label>
+          <input type="text" id="brandName">
+        </div>
+        <div class="field">
+          <label for="brandPositioning">品牌定位</label>
+          <textarea id="brandPositioning" rows="2"></textarea>
+        </div>
+        <div class="field">
+          <label for="brandProductLine">現有產品線</label>
+          <textarea id="brandProductLine" rows="2"></textarea>
+        </div>
+        <div class="field">
+          <label for="brandMarket">目標市場</label>
+          <input type="text" id="brandMarket">
+        </div>
+      </div>
+    </section>
+
+    <!-- 命名表單 -->
+    <section class="card">
+      <form id="namingForm" novalidate>
+
+        <div class="field">
+          <label for="productType">產品類型 <span class="req">*</span></label>
+          <select id="productType">
+            <option value="">請選擇…</option>
+            <option value="咖啡">咖啡</option>
+            <option value="茶">茶</option>
+            <option value="燕麥奶飲">燕麥奶飲</option>
+            <option value="禮盒">禮盒</option>
+            <option value="其他">其他</option>
+          </select>
+          <input type="text" id="productTypeOther" class="sub-input hidden" placeholder="請輸入產品類型">
+          <p class="error" id="productType-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="features">產品特色關鍵字 <span class="req">*</span></label>
+          <textarea id="features" rows="3" placeholder="例：衣索比亞日曬豆、果香、淺焙、單品"></textarea>
+          <p class="error" id="features-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label>目標客群 <span class="req">*</span></label>
+          <input type="text" id="ageGroup" placeholder="年齡層，例：25–40 歲">
+          <p class="error" id="ageGroup-error" role="alert"></p>
+          <input type="text" id="useContext" placeholder="使用情境，例：忙碌上班族、晨間提神" class="mt-6">
+          <p class="error" id="useContext-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label>命名風格 <span class="req">*</span>（可多選）</label>
+          <div class="chip-group" id="styleGroup">
+            <label class="chip"><input type="checkbox" name="style" value="中文"><span>中文</span></label>
+            <label class="chip"><input type="checkbox" name="style" value="英文"><span>英文</span></label>
+            <label class="chip"><input type="checkbox" name="style" value="中英混搭"><span>中英混搭</span></label>
+            <label class="chip"><input type="checkbox" name="style" value="文青有意境"><span>文青有意境</span></label>
+            <label class="chip"><input type="checkbox" name="style" value="直白功能性"><span>直白功能性</span></label>
+            <label class="chip"><input type="checkbox" name="style" value="可愛親切"><span>可愛親切</span></label>
+            <label class="chip"><input type="checkbox" name="style" value="奢華精品"><span>奢華精品</span></label>
+          </div>
+          <p class="error" id="style-error" role="alert"></p>
+        </div>
+
+        <div class="field field--narrow">
+          <label for="count">想產出幾個名字 <span class="req">*</span></label>
+          <input type="number" id="count" min="1" max="50" value="10">
+          <p class="error" id="count-error" role="alert"></p>
+        </div>
+
+        <!-- 進階選項 -->
+        <button type="button" class="collapsible collapsible--secondary" id="advancedToggle" aria-expanded="false">
+          <span>進階選項（選填）</span>
+          <span class="chevron" aria-hidden="true">▼</span>
+        </button>
+        <div class="collapsible-body" id="advancedBody" hidden>
+          <div class="field">
+            <label for="charLimit">字數限制</label>
+            <input type="text" id="charLimit" placeholder="例：中文 2–4 字">
+          </div>
+          <div class="field">
+            <label for="avoidWords">要避開的字詞</label>
+            <input type="text" id="avoidWords" placeholder="例：清涼、健康">
+          </div>
+          <div class="field">
+            <label for="referenceNames">參考既有產品名</label>
+            <input type="text" id="referenceNames" placeholder="例：K-POD、濾掛職人">
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">產生 Prompt</button>
+      </form>
+    </section>
+
+    <!-- 輸出區 -->
+    <section class="card" id="outputSection" hidden>
+      <h2>產生的 Prompt</h2>
+      <textarea id="promptOutput" rows="18"></textarea>
+      <button type="button" class="btn-copy" id="copyBtn">📋 複製到剪貼簿</button>
+      <p class="hint">複製後貼到 ChatGPT / Claude 即可獲得命名建議</p>
+      <p class="warning" id="lengthWarning"></p>
+    </section>
+  </div>
+
+  <script src="prompt-template.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
