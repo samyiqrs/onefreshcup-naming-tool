@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>buildPrompt() 單元測試</title>
+  <script src="../prompt-template.js"></script>
+  <style>
+    body { font-family: monospace; padding: 20px; background: #f9f9f9; }
+    h1 { font-size: 1.1rem; margin-bottom: 16px; }
+    .pass { color: #2e7d32; }
+    .fail { color: #c62828; font-weight: bold; }
+    #summary { font-size: 1rem; font-weight: bold; margin-bottom: 12px; }
+    li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <h1>buildPrompt() 單元測試</h1>
+  <p id="summary"></p>
+  <ul id="results"></ul>
+  <script>
+    const results = [];
+
+    function assert(name, condition) {
+      results.push({ name, pass: !!condition });
+    }
+
+    const FULL_BRAND = {
+      name: '鮮一杯（ONEFRESHCUP）',
+      positioning: '讓忙碌的人每天享受完美一杯的靜謐生活',
+      productLine: '濾掛咖啡、K-POD',
+      market: '台灣消費者'
+    };
+
+    const FULL_FORM = {
+      productType: '咖啡',
+      productTypeOther: '',
+      features: '衣索比亞日曬豆、果香、淺焙',
+      ageGroup: '25–40 歲',
+      useContext: '忙碌上班族晨間提神',
+      styles: ['中文', '文青有意境'],
+      count: 10,
+      charLimit: '',
+      avoidWords: '',
+      referenceNames: ''
+    };
+
+    // Test 1: 全欄位 — 產出包含所有必要欄位的值
+    const r1 = buildPrompt(FULL_FORM, FULL_BRAND);
+    assert('全欄位 - 包含產品類型「咖啡」', r1.includes('咖啡'));
+    assert('全欄位 - 包含產品特色', r1.includes('衣索比亞日曬豆'));
+    assert('全欄位 - 包含年齡層', r1.includes('25–40 歲'));
+    assert('全欄位 - 包含使用情境', r1.includes('忙碌上班族晨間提神'));
+    assert('全欄位 - 包含品牌名', r1.includes('鮮一杯（ONEFRESHCUP）'));
+    assert('全欄位 - 包含數量 10', r1.includes('10'));
+
+    // Test 2: 選填欄位空白 — 顯示「無」或「不限」
+    assert('選填空白 - 字數限制顯示「不限」', r1.includes('字數限制：不限'));
+    assert('選填空白 - 避開字詞顯示「無」', r1.includes('避開字詞：無'));
+    assert('選填空白 - 參考產品名顯示「無」', r1.includes('參考既有產品名（維持品牌調性）：無'));
+
+    // Test 3: 多選風格用「、」串接
+    assert('多選風格 - 用「、」串接', r1.includes('中文、文青有意境'));
+
+    // Test 4: count = 5 時模板中的 N 被替換
+    const r4 = buildPrompt({ ...FULL_FORM, count: 5 }, FULL_BRAND);
+    assert('數量 = 5 - 輸出含「5 個候選名字」', r4.includes('5 個候選名字'));
+    assert('數量 = 5 - 首選推薦段落含「這 5 個」', r4.includes('這 5 個'));
+
+    // Test 5: 特殊字元（引號、換行）不破壞輸出
+    const formSpecial = { ...FULL_FORM, features: '「特殊」引號\n換行測試' };
+    const r5 = buildPrompt(formSpecial, FULL_BRAND);
+    assert('特殊字元 - 回傳字串且長度 > 0', typeof r5 === 'string' && r5.length > 0);
+    assert('特殊字元 - 特殊內容出現在輸出中', r5.includes('「特殊」引號'));
+
+    // Test 6: 品牌設定全空 — 套用 DEFAULT_BRAND
+    const r6 = buildPrompt(FULL_FORM, {});
+    assert('品牌全空 - 使用預設品牌名「鮮一杯」', r6.includes('鮮一杯（ONEFRESHCUP）'));
+    assert('品牌全空 - 使用預設定位（含「靜謐生活」）', r6.includes('靜謐生活'));
+
+    // Test 7: productType = 其他，使用 productTypeOther
+    const formOther = { ...FULL_FORM, productType: '其他', productTypeOther: '氣泡飲' };
+    const r7 = buildPrompt(formOther, FULL_BRAND);
+    assert('productType=其他 - 使用 productTypeOther 的值', r7.includes('氣泡飲'));
+    assert('productType=其他 - 不出現字面「其他」在產品類型欄', !r7.includes('產品類型：其他'));
+
+    // Render results
+    const list = document.getElementById('results');
+    results.forEach(r => {
+      const li = document.createElement('li');
+      li.className = r.pass ? 'pass' : 'fail';
+      li.textContent = (r.pass ? '✓ ' : '✗ ') + r.name;
+      list.appendChild(li);
+    });
+    const passed = results.filter(r => r.pass).length;
+    document.getElementById('summary').textContent =
+      `${passed} / ${results.length} 通過` + (passed === results.length ? ' 🎉' : ' ← 有失敗項目');
+  </script>
+</body>
+</html>
