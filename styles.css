@@ -1,0 +1,244 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, '微軟正黑體', 'PingFang TC', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333;
+  background: #f7f5f2;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+header {
+  text-align: center;
+  padding: 20px 0 12px;
+}
+
+h1 {
+  font-size: 1.3rem;
+  color: #3a2a1a;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 1rem;
+  color: #3a2a1a;
+  margin-bottom: 10px;
+}
+
+/* Card */
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+
+/* Fields */
+.field { margin-bottom: 18px; }
+.field:last-child { margin-bottom: 0; }
+.field--narrow input { max-width: 120px; }
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: #3a2a1a;
+}
+
+.req { color: #c62828; }
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #ddd;
+  border-radius: 9px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #333;
+  background: #fafafa;
+  transition: border-color 0.18s, background 0.18s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #8b5e3c;
+  background: #fff;
+}
+
+input.has-error,
+textarea.has-error,
+select.has-error { border-color: #c62828; }
+
+.sub-input { margin-top: 8px; }
+
+.mt-6 { margin-top: 6px; }
+
+.error {
+  color: #c62828;
+  font-size: 0.82rem;
+  min-height: 1.3em;
+  margin-top: 4px;
+}
+
+/* Chips (命名風格多選) */
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 999px;
+  font-weight: normal;
+  font-size: 0.88rem;
+  cursor: pointer;
+  background: #fafafa;
+  transition: all 0.15s;
+  user-select: none;
+}
+
+.chip input[type="checkbox"] { display: none; }
+
+.chip:has(input:checked) {
+  border-color: #8b5e3c;
+  background: #f5ede6;
+  color: #5a3a1a;
+}
+
+/* Collapsible */
+.collapsible {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  background: none;
+  border: none;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #5a3a1a;
+  cursor: pointer;
+  text-align: left;
+}
+
+.collapsible--secondary {
+  font-weight: 600;
+  color: #7a6050;
+  margin-bottom: 0;
+}
+
+.collapsible:hover { color: #8b5e3c; }
+
+.chevron {
+  font-size: 0.72rem;
+  transition: transform 0.2s;
+}
+
+.collapsible[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+.collapsible-body { padding-top: 12px; }
+
+/* Utility */
+.hidden { display: none !important; }
+
+/* Buttons */
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  background: #8b5e3c;
+  color: #fff;
+  border: none;
+  border-radius: 11px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 52px;
+  transition: background 0.18s;
+  margin-top: 4px;
+  font-family: inherit;
+}
+
+.btn-primary:hover { background: #7a5235; }
+.btn-primary:active { background: #6a4428; }
+
+/* Output */
+#promptOutput {
+  width: 100%;
+  background: #f5f4f2;
+  border: 1.5px solid #ddd;
+  border-radius: 9px;
+  padding: 12px;
+  font-size: 0.85rem;
+  font-family: 'Courier New', Courier, monospace;
+  line-height: 1.55;
+  resize: vertical;
+  color: #333;
+}
+
+.btn-copy {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: #fff;
+  border: 2px solid #8b5e3c;
+  color: #8b5e3c;
+  border-radius: 11px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 52px;
+  transition: all 0.18s;
+  font-family: inherit;
+}
+
+.btn-copy:hover { background: #f5ede6; }
+
+.btn-copy.copied {
+  background: #e8f5e9;
+  border-color: #388e3c;
+  color: #2e7d32;
+}
+
+.hint {
+  text-align: center;
+  color: #999;
+  font-size: 0.83rem;
+  margin-top: 8px;
+}
+
+.warning {
+  color: #b45309;
+  font-size: 0.85rem;
+  margin-top: 6px;
+  min-height: 1.3em;
+}
+
+/* Desktop */
+@media (min-width: 640px) {
+  .container { padding: 24px 20px; }
+  h1 { font-size: 1.55rem; }
+  .card { padding: 22px 24px; }
+}
